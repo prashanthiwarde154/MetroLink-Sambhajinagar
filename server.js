@@ -144,11 +144,17 @@ app.get("/check-login", (req, res) => {
 });
 
 /* ================= LOGOUT ================= */
-app.get("/logout", (req, res) => {
+app.post("/logout", (req, res) => {
     req.session.destroy(err => {
         if (err) {
-            return res.json({ success: false });
+            console.error("Logout error:", err);
+            return res.status(500).json({
+                success: false,
+                message: "Unable to log out"
+            });
         }
+
+        res.clearCookie("connect.sid");
         res.json({ success: true });
     });
 });
